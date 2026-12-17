@@ -13,31 +13,6 @@ variant: 14
 
 2 Створив каталог ~/ЛР12 та склав перелік пристроїв системи командами lsblk, lsusb і lspci, зафіксувавши виявлені блокові пристрої, USB-пристрої та контролери PCI у зведеній таблиці нижче.
 
-| Категорія | Ідентифікатор / ім’я | Тип / клас | Розмір / точка монтування / опис |
-| --- | --- | --- | --- |
-| Блокові (lsblk) | loop0 | loop | 66.8M, змонтовано в /snap/core24/1643 |
-| Блокові (lsblk) | loop1 | loop | 1.5M, змонтовано в /snap/hwctl/123 |
-| Блокові (lsblk) | loop2 | loop | 1.5M, змонтовано в /snap/hwctl/146 |
-| Блокові (lsblk) | loop3 | loop | 50.1M, змонтовано в /snap/snapd/27710 |
-| Блокові (lsblk) | sda | disk | 25G, модель VBOX HARDDISK |
-| Блокові (lsblk) | sda1 | part | 1M, розділ диска sda |
-| Блокові (lsblk) | sda2 | part | 25G, змонтовано в / |
-| Блокові (lsblk) | sr0 | rom | 50.6M, модель VBOX CD-ROM |
-| USB (lsusb) | Bus 001 Device 001 (1d6b:0001) | root hub | Linux Foundation 1.1 root hub |
-| USB (lsusb) | Bus 001 Device 002 (80ee:0021) | HID | VirtualBox USB Tablet |
-| USB (lsusb) | Bus 002 Device 001 (1d6b:0002) | root hub | Linux Foundation 2.0 root hub |
-| PCI (lspci) | 00:00.0 | Host bridge | Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02) |
-| PCI (lspci) | 00:01.0 | ISA bridge | Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II] |
-| PCI (lspci) | 00:01.1 | IDE interface | Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01) |
-| PCI (lspci) | 00:02.0 | VGA compatible controller | VMware SVGA II Adapter |
-| PCI (lspci) | 00:03.0 | Ethernet controller | Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02) |
-| PCI (lspci) | 00:04.0 | System peripheral | InnoTek Systemberatung GmbH VirtualBox Guest Service |
-| PCI (lspci) | 00:05.0 | Multimedia audio controller | Intel Corporation 82801AA AC'97 Audio Controller (rev 01) |
-| PCI (lspci) | 00:06.0 | USB controller | Apple Inc. KeyLargo/Intrepid USB |
-| PCI (lspci) | 00:07.0 | Bridge | Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08) |
-| PCI (lspci) | 00:0b.0 | USB controller | Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller |
-| PCI (lspci) | 00:0d.0 | SATA controller | Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02) |
-
 ![Рисунок 1 - Виконаний пункт 2](assets/Снимок%20экрана%202026-12-17%20194523.png)
 
 3 Визначив атрибути трьох файлів пристроїв свого варіанта командами ls -l та stat: файл /dev/sda є блоковим пристроєм (b, block special file) з номерами major 8 (драйвер дисків) і minor 0 (перший диск), власником root, групою disk та правами brw-rw---- (читання і запис лише для root та групи disk); файл /dev/urandom є символьним пристроєм (c, character special file) з номерами major 1 (драйвер mem) і minor 9 (генератор псевдовипадкових чисел), власником root, групою root та правами crw-rw-rw- (доступ на читання і запис для всіх користувачів); файл /dev/ptmx є символьним пристроєм із номерами major 5 (драйвери терміналів) і minor 2 (мультиплексор псевдотерміналів), власником root, групою tty та правами crw-rw-rw- (доступ відкритий для всіх користувачів, щоб будь-який процес міг створити сеанс псевдотерміналу). Оскільки всі номери менші за 10, шістнадцятковий вивід stat (%t і %T) повністю збігається з десятковими значеннями в ls -l.
